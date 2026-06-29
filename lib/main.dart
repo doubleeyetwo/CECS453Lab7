@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '/di/service_locator.dart';
-import '/providers/note_provider.dart';
-import '/ui/note_list_screen.dart';
+import 'di/service_locator.dart';
+import 'providers/note_provider.dart';
+import 'ui/note_list_screen.dart';
 
 void main() {
+  
   setupLocator();
   runApp(const MyApp());
 }

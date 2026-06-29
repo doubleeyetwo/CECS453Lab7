@@ -1,5 +1,5 @@
-import '/data/db_helper.dart';
-import '/data/note_model.dart';
+import '../data/db_helper.dart';
+import '../data/note_model.dart';
 
 class NoteRepository {
   final DBHelper _dbHelper = DBHelper();

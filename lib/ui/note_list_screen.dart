@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '/providers/note_provider.dart';
-import '/ui/add_note_screen.dart';
+import '../providers/note_provider.dart';
+import 'add_note_screen.dart';
 
 class NoteListScreen extends StatelessWidget {
   const NoteListScreen({super.key});

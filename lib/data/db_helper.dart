@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import '/data/note_model.dart';
+import 'note_model.dart';
 
 class DBHelper {
     static final DBHelper _instance = DBHelper._internal();
@@ -24,7 +24,7 @@ class DBHelper {
         );
     }
 
-    void _onCreate(Database db, int version) async {
+    Future<void> _onCreate(Database db, int version) async { // void before
         await db.execute(
             'CREATE TABLE notes(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT)',
         );
@@ -39,7 +39,7 @@ class DBHelper {
         Database db = await database;
         final List<Map<String, dynamic>> maps = await db.query('notes');
         return List.generate(maps.length, (i) {
-            return Note.fromMap(maps[i]);
+          return Note.fromMap(maps[i]);
         });
     }
 
