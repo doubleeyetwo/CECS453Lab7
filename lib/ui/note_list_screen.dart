@@ -29,6 +29,11 @@ class NoteListScreen extends StatelessWidget {
                   ),
                   child: ListTile(
                     isThreeLine: true,
+                    // Display ID
+                    leading: Text(
+                      note.id.toString(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     title: Text(
                       note.title,
                       style: const TextStyle(fontWeight: FontWeight.bold),
