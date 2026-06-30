@@ -32,6 +32,8 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
         id: widget.note?.id,
         title: _titleController.text,
         description: _descriptionController.text,
+        // Save datetime
+        datetime: DateTime.now(),
       );
 
       // Use the provider to save the note

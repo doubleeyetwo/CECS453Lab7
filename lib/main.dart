@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart'; // ← add this
+// Make work on windows
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '/di/service_locator.dart';
 import '/providers/note_provider.dart';
 import '/ui/note_list_screen.dart';
 
 void main() async {
-  sqfliteFfiInit();
+  // Windows setup
   WidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
 
   setupLocator();

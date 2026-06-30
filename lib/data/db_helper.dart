@@ -26,7 +26,8 @@ class DBHelper {
 
     Future<void> _onCreate(Database db, int version) async { // void before
         await db.execute(
-            'CREATE TABLE notes(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT)',
+          // Add in datetime for date display
+            'CREATE TABLE notes(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, description TEXT, datetime TEXT)',
         );
     }
 

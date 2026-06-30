@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/note_provider.dart';
 import 'add_note_screen.dart';
+import 'package:intl/intl.dart';
 
 class NoteListScreen extends StatelessWidget {
   const NoteListScreen({super.key});
@@ -22,32 +23,55 @@ class NoteListScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final note = provider.notes[index];
                 return Card(
-                  // ... UI for the note card
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   child: ListTile(
-                    title: Text(note.title),
-                    subtitle: Text(note.description),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red),
-                      onPressed: () {
-                        // Call the provider to delete the note
-                        Provider.of<NoteProvider>(
-                          context,
-                          listen: false,
-                        ).deleteNote(note.id!);
-                      },
-                      //Provider.of<NoteProvider>(context, listen: false) is a Flutter method used to fetch a
-                      //specific NoteProvider instance without triggering widget rebuilds when state changes.
-                      //The listen: false flag isolates your UI from data updates, preventing expensive or
-                      //unnecessary UI redraws when you only need to trigger a method.
+                    isThreeLine: true,
+                    title: Text(
+                      note.title,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => AddNoteScreen(note: note),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(note.description),
+                        const SizedBox(height: 4),
+                        Text(
+                          DateFormat('yyyy-MM-dd').format(note.datetime),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
                         ),
-                      );
-                    },
+                      ],
+                    ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.mode, color: Colors.grey),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => AddNoteScreen(note: note),
+                              ),
+                            );
+                          },
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete, color: Colors.red),
+                          onPressed: () {
+                            Provider.of<NoteProvider>(
+                              context,
+                              listen: false,
+                            ).deleteNote(note.id!);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
